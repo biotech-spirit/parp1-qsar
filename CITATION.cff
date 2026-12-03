@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "QSAR model for PARP1 inhibitors"
+type: software
+authors:
+  - family-names: Spirin
+    given-names: Timofey
+    orcid: "https://orcid.org/0009-0002-8204-4017"
+year: 2026
