@@ -1,0 +1,46 @@
+# CI для QSAR-проекта PARP1
+#
+# Проверяет, что код устанавливается и тесты проходят на чистом клоне.
+# ВАЖНО: в репозитории нет ни data/raw, ни data/processed (обе папки
+# в .gitignore), поэтому здесь НЕТ шагов, которым нужны данные.
+# Полный расчётный конвейер в CI не гоняется — он требует выгрузки
+# из ChEMBL и считается локально (см. CONTRIBUTING.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # В локальном .venv проекта Python 3.14; в CI фиксируем 3.12 —
+          # стабильная версия с готовыми wheel для всего научного стека.
+          python-version: "3.12"
+          # Кэш pip привязан к requirements.txt: при его изменении
+          # кэш автоматически пересобирается.
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        # Папка tests/ может отсутствовать в ранних коммитах — тогда шаг
+        # пропускается, чтобы CI не падал зря. Как только тесты появятся,
+        # условие сработает и они начнут выполняться.
+        if: ${{ hashFiles('tests/**/*.py') != '' }}
+        run: pytest tests/ -v
