@@ -51,12 +51,14 @@ pip install -r requirements.txt
 > `requirements.txt` pins versions built for Python 3.14 (the development environment); on other Python versions install the same packages without version pins. The full environment freeze, including Jupyter, is in `requirements-full-lock.txt`.
 
 ```bash
-python src/download_chembl.py     # download ChEMBL data (needs internet)
-python src/run_all.py --fast      # run the full pipeline end-to-end
+python src/run_all.py --download --fast   # download ChEMBL data + run the full pipeline
+                                          # (--fast skips the slow cluster bootstrap;
+                                          #  without --download, existing data/raw is reused)
+python src/predict.py --train             # train & save the model (once, ~10 s)
 python src/predict.py --smiles "O=c1[nH]c(=O)c2ccccc2c2ccccc12"   # predict pIC50 for a molecule
 ```
 
-> **Note:** `src/run_all.py` and `src/predict.py` are being added as single-command entry points. Until they land, run the pipeline scripts individually in the order listed in `results/README.md` (`download_chembl.py → clean_data.py → … → final_eval.py → confidence.py`).
+The pipeline is a chain of ~14 scripts with a strict order; `run_all.py` runs them in that order, checks inputs before each stage, and logs timings to `results/run_all_log.txt`. To run stages individually, see the rebuild order in `results/README.md`. `predict.py` also reports the Tanimoto similarity to the nearest training molecule and warns when a query is outside the applicability domain.
 
 To explore the results without any training, open the executed showcase notebook:
 
