@@ -25,9 +25,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          # В локальном .venv проекта Python 3.14; в CI фиксируем 3.12 —
-          # стабильная версия с готовыми wheel для всего научного стека.
-          python-version: "3.12"
+          # requirements.txt закреплён по окружению разработки (Python 3.14.8);
+          # CI использует ту же мажорную версию, чтобы закреплённые сборки
+          # rdkit/numpy гарантированно нашлись.
+          python-version: "3.14"
           # Кэш pip привязан к requirements.txt: при его изменении
           # кэш автоматически пересобирается.
           cache: pip
