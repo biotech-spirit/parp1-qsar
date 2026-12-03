@@ -1,5 +1,8 @@
 # QSAR Model for PARP1 Inhibitors
 
+[![CI](https://github.com/USERNAME/parp1-qsar/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/parp1-qsar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A reproducible QSAR study of PARP1 inhibition (ChEMBL 37, target CHEMBL3105, 3457 molecules): a Random Forest model on ECFP4 fingerprints, evaluated under a strict split that separates **both** Murcko scaffolds **and** publications — with an honest look at what the model can and cannot do.
 
 *Russian version of this README: [README.ru.md](README.ru.md). Undergraduate course project (3rd year), Timofey Spirin.*
@@ -43,7 +46,11 @@ python -m venv .venv
 # Windows:  .venv\Scripts\activate
 # Linux/macOS:  source .venv/bin/activate
 pip install -r requirements.txt
+```
 
+> `requirements.txt` pins versions built for Python 3.14 (the development environment); on other Python versions install the same packages without version pins. The full environment freeze, including Jupyter, is in `requirements-full-lock.txt`.
+
+```bash
 python src/download_chembl.py     # download ChEMBL data (needs internet)
 python src/run_all.py --fast      # run the full pipeline end-to-end
 python src/predict.py --smiles "O=c1[nH]c(=O)c2ccccc2c2ccccc12"   # predict pIC50 for a molecule
@@ -70,6 +77,7 @@ It loads the committed result tables (`results/*.csv`) and rebuilds the key figu
 | `results/проверки/` | Audit trail: protocols of every verification behind the claims |
 | `figures/` | Figures as PNG (300 dpi) and PDF (vector), labels in Russian |
 | `notebooks/story.ipynb` | Executed showcase notebook: the whole story in three figures, no retraining |
+| `tests/` | Pytest suite (runs in CI on every push; no data required) |
 
 ## Data
 
@@ -93,8 +101,6 @@ Code in this repository is released under the [MIT License](LICENSE). ChEMBL dat
 
 ## Citation
 
-If you use this work, please cite it as:
+If you use this work, please cite it as (machine-readable metadata in [CITATION.cff](CITATION.cff)):
 
 > Spirin, T. (2026). *QSAR model for PARP1 inhibitors: honest evaluation under a strict scaffold-and-publication split.* Course project. GitHub: `parp1-qsar`.
-
-A machine-readable `CITATION.cff` is planned; see the repository root.
