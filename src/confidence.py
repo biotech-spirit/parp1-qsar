@@ -35,6 +35,7 @@ ROC-AUC 0.862, Спирмен внутри серий 0.098. Непонятно 
     .\.venv\Scripts\python.exe src\confidence.py
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -55,7 +56,12 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROC_DIR = PROJECT_ROOT / "data" / "processed"
 RESULTS_DIR = PROJECT_ROOT / "results"
 
-ПОВТОРОВ = 2000          # итераций бутстрапа
+# Итераций бутстрапа. По умолчанию 2000 — каноническое значение, на нём
+# получены числа в route_map.md. Переменная окружения CONFIDENCE_BOOTSTRAP
+# позволяет запустить сокращённый прогон (например, для проверки конвейера
+# через run_all.py --fast), НЕ переписывая код. Сокращённые результаты
+# годятся только для проверки работоспособности, не для текста работы.
+ПОВТОРОВ = int(os.environ.get("CONFIDENCE_BOOTSTRAP", 2000))
 ЗЁРНА_ЛЕСА = list(range(10))
 БАЗОВОЕ_ЗЕРНО = 42       # то же, что в final_eval.py
 ДЕРЕВЬЕВ = 300

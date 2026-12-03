@@ -27,6 +27,10 @@ _backup/
 # src/download_chembl.py
 data/raw/
 
+# Обученные модели src/predict.py: артефакты, пересоздаются одной командой
+# (src/predict.py --train), в репозиторий не коммитим
+models/*.joblib
+
 # Чекпоинты ноутбуков
 notebooks/.ipynb_checkpoints/
 
