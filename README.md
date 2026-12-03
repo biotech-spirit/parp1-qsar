@@ -1,6 +1,6 @@
 # QSAR Model for PARP1 Inhibitors
 
-[![CI](https://github.com/USERNAME/parp1-qsar/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/parp1-qsar/actions/workflows/ci.yml)
+[![CI](https://github.com/biotech-spirit/parp1-qsar/actions/workflows/ci.yml/badge.svg)](https://github.com/biotech-spirit/parp1-qsar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A reproducible QSAR study of PARP1 inhibition (ChEMBL 37, target CHEMBL3105, 3457 molecules): a Random Forest model on ECFP4 fingerprints, evaluated under a strict split that separates **both** Murcko scaffolds **and** publications — with an honest look at what the model can and cannot do.
@@ -40,7 +40,7 @@ The model distinguishes a promising chemical series from an unpromising one — 
 ## Quickstart
 
 ```bash
-git clone https://github.com/USERNAME/parp1-qsar.git
+git clone https://github.com/biotech-spirit/parp1-qsar.git
 cd parp1-qsar
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
