@@ -1,0 +1,70 @@
+=== ФАЙЛ НА ДИСКЕ ===
+строк x столбцов: 10162 x 19
+размер файла: 6.3 МБ
+
+столбцы: activity_comment, assay_chembl_id, assay_description, assay_type, canonical_smiles, data_validity_comment, document_chembl_id, molecule_chembl_id, pchembl_value, relation, standard_relation, standard_type, standard_units, standard_value, target_chembl_id, target_organism, type, units, value
+
+метаданные: ChEMBL ChEMBL_37, выпуск 2026-05-01
+сверка строк: в метаданных 10162, в файле 10162 -> OK
+
+все записи по нашей мишени: ['CHEMBL3105']
+организм: {'Homo sapiens': 10162}
+
+=== ПОДМНОЖЕСТВО IC50 ===
+записей IC50: 4993
+уникальных молекул среди них: 4048
+уникальных статей: 259
+уникальных экспериментов (assay): 364
+
+единицы измерения:
+standard_units
+nM         4871
+NaN         117
+ug.mL-1       3
+10'8nM        1
+10'13nM       1
+
+отношение (relation):
+standard_relation
+=      4338
+>       415
+<       122
+NaN     117
+~         1
+
+тип эксперимента (assay_type):
+assay_type
+B    4949
+A      40
+F       4
+
+флаги качества данных:
+data_validity_comment
+NaN                              4789
+Potential transcription error     116
+Outside typical range              88
+
+пропуски в ключевых полях:
+  canonical_smiles       пусто:     3  (0.1%)
+  standard_value         пусто:   117  (2.3%)
+  standard_units         пусто:   117  (2.3%)
+  standard_relation      пусто:   117  (2.3%)
+  pchembl_value          пусто:   804  (16.1%)
+
+=== ПОВТОРЫ ===
+распределение числа измерений на молекулу:
+count
+1     3598
+2      307
+3       68
+4       50
+5        5
+6        7
+7        2
+10       3
+12       1
+15       1
+19       1
+20       1
+максимум измерений у одной молекулы: 118
+молекул с >1 измерением: 450 из 4048
