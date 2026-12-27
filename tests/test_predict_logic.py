@@ -1,9 +1,8 @@
-"""Smoke test for the predict logic on a tiny committed fixture.
+"""Smoke test for the prediction logic on a tiny committed fixture.
 
-src/predict.py does not exist yet (Agent 3 deliverable pending), so this
-test exercises the prediction pipeline directly: train a small RandomForest
-(10 trees, same hyperparameters as the project model) on 12 fixture
-molecules and verify that class probabilities are finite and within [0, 1].
+The test trains a small RandomForest (10 trees, with the same feature and
+class settings as the project model) on 12 fixture molecules and verifies
+that class probabilities are finite and within [0, 1].
 
 The fixture (tests/fixtures/molecules_sample.csv) is a 12-row excerpt of
 data/processed/train_strict.csv; data/processed itself is gitignored, so

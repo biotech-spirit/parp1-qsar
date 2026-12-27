@@ -37,6 +37,14 @@ The model distinguishes a promising chemical series from an unpromising one — 
 - **Selection:** hyperparameters chosen by scaffold-grouped cross-validation *inside the training part of each split separately*; each test set was opened exactly once.
 - **Data:** 10162 raw ChEMBL records → 3457 molecules after cleaning (`results/cleaning_report.txt`).
 
+## Matched molecular pairs
+
+The MMP module analyses transformations using **only the training split**: 2670 molecules with activity values out of 2766, yielding **461,460 pairs**. Variable fragments are limited to 16 heavy atoms and at most 50% of a molecule. The main rules require at least five pairs and five distinct constant parts, with **Benjamini–Hochberg FDR q < 0.05**.
+
+The report includes effect sizes and variability, robustness to stricter pair thresholds, the fraction of pairs measured within the same publication, and the minimum detectable effect. Rules based mostly on cross-publication comparisons are flagged as unsuitable for interpretation: those comparisons conflate structural changes with laboratory protocols and the chemistry studied in each paper. Statistical significance is not treated as practical importance.
+
+See `results/mmp_transformations.txt`, `results/mmp_transformations.csv`, and `src/mmp_analysis.py`.
+
 ## Quickstart
 
 ```bash
@@ -58,7 +66,7 @@ python src/predict.py --train             # train & save the model (once, ~10 s)
 python src/predict.py --smiles "O=c1[nH]c(=O)c2ccccc2c2ccccc12"   # predict pIC50 for a molecule
 ```
 
-The pipeline is a chain of ~14 scripts with a strict order; `run_all.py` runs them in that order, checks inputs before each stage, and logs timings to `results/run_all_log.txt`. To run stages individually, see the rebuild order in `results/README.md`. `predict.py` also reports the Tanimoto similarity to the nearest training molecule and warns when a query is outside the applicability domain.
+The pipeline is a chain of ~14 scripts with a strict order; `run_all.py` runs them in that order, checks inputs before each stage, and logs timings to `results/run_all_log.txt`. Every child stage uses the same Python interpreter as `run_all.py`, so the commands work in an activated venv on Windows, Linux, and macOS. To run stages individually, see the rebuild order in `results/README.md`. `predict.py` also reports the Tanimoto similarity to the nearest training molecule and warns when a query is outside the applicability domain.
 
 To explore the results without any training, open the executed showcase notebook:
 
@@ -87,7 +95,7 @@ Source: **ChEMBL 37**, target **CHEMBL3105** (PARP1). Raw data are not redistrib
 
 ## Documentation
 
-The working documents below are **in Russian** (the project's working language):
+The working documents below are **in Russian** (the project's working language). See the [documentation index](docs/README.md) for the recommended reading order and links to the verification reports.
 
 | File | Purpose |
 |---|---|

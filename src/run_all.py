@@ -37,14 +37,17 @@ chirality_mirror_pair.py, fingerprints_chiral.py, lactam_subtypes.py,
 fragments.py. Они не входят в цепочку «данные -> выводы», а отвечают на
 отдельные вопросы; fragments.py к тому же отбракован методически.
 
-РЕЖИМЫ ЗАПУСКА (из корня проекта):
-  .\.venv\Scripts\python.exe src\run_all.py              - полный прогон
-  .\.venv\Scripts\python.exe src\run_all.py --fast       - без confidence.py
+РЕЖИМЫ ЗАПУСКА (из корня проекта, в активированном venv):
+  python src/run_all.py              - полный прогон
+  python src/run_all.py --fast       - без confidence.py
       (его 2000 итераций кластерного бутстрапа — самый долгий этап)
-  .\.venv\Scripts\python.exe src\run_all.py --download   - включая скачивание
+  python src/run_all.py --download   - включая скачивание
       свежей выгрузки из ChEMBL (создаёт НОВЫЙ файл по сегодняшней дате)
-  set CONFIDENCE_BOOTSTRAP=200 && ... run_all.py         - бутстрап короче
-      (см. комментарий у ПОВТОРОВ в confidence.py)
+
+Число итераций бутстрапа переопределяется переменной окружения
+CONFIDENCE_BOOTSTRAP (см. комментарий у ПОВТОРОВ в confidence.py).
+Все дочерние этапы запускаются тем же интерпретатором, что и run_all.py,
+поэтому команда одинаково работает в venv на Windows, Linux и macOS.
 
 ЖУРНАЛ: results/run_all_log.txt — время каждого этапа и итоговая сводка.
 Код возврата: 0 — всё прошло; 1 — был сбой на критичном этапе.
@@ -62,11 +65,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 LOG_FILE = RESULTS_DIR / "run_all_log.txt"
 
-# Python проекта. Конвейер запускаем именно им, а не sys.executable:
-# run_all.py могут случайно запустить системным питоном без rdkit, и тогда
-# все этапы посыплются с ModuleNotFoundError. Так падает сам run_all — сразу
-# и с понятным сообщением.
-VENV_PYTHON = PROJECT_ROOT / ".venv" / "Scripts" / "python.exe"
+# Дочерние этапы наследуют интерпретатор run_all.py. После активации venv
+# это гарантирует единое окружение на Windows, Linux и macOS.
+PYTHON = sys.executable
 
 RAW_GLOB = "chembl3105_activities_*.csv"  # маска сырой выгрузки ChEMBL
 
@@ -238,7 +239,7 @@ def запустить_этап(этап: dict, жур: Журнал, env: dict)
     скрипт = PROJECT_ROOT / "src" / этап["скрипт"]
     начало = time.perf_counter()
     жур.писать(f"\n=== ЭТАП: {этап['имя']} ({этап['скрипт']}) ===")
-    процесс = subprocess.run([str(VENV_PYTHON), str(скрипт)],
+    процесс = subprocess.run([PYTHON, str(скрипт)],
                              cwd=PROJECT_ROOT, env=env)
     секунд = time.perf_counter() - начало
     if процесс.returncode != 0:
@@ -262,15 +263,10 @@ def main() -> int:
              "(2000 итераций кластерного бутстрапа)")
     арг = разбор.parse_args()
 
-    if not VENV_PYTHON.exists():
-        print(f"ОСТАНОВКА: нет интерпретатора проекта {VENV_PYTHON}")
-        print("Создайте окружение: python -m venv .venv && "
-              ".venv\\Scripts\\pip install -r requirements.txt")
-        return 1
-
     жур = Журнал(LOG_FILE)
     жур.писать("=" * 70)
     жур.писать(f"Запуск run_all.py: {datetime.now():%Y-%m-%d %H:%M:%S}")
+    жур.писать(f"Интерпретатор: {PYTHON}")
     жур.писать(f"Режим: {'быстрый (--fast)' if арг.fast else 'полный'}"
                f"{', со скачиванием' if арг.download else ''}")
     повторов = os.environ.get("CONFIDENCE_BOOTSTRAP")
